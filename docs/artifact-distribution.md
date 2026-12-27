@@ -88,8 +88,8 @@ times), and any rule becomes a queryable root, not just curated programs.
 `scripts/build-corpus.mjs <rulespec-checkout>` generates `public/corpus/`
 (gitignored — 32MB; manifest + modules, the exact shape a CDN would serve)
 and writes `corpus.lock.json` (tracked) pinning the corpus commit; the
-deploy workflow regenerates the corpus from that lock and smoke-checks
-`/corpus/manifest.json` on the staged deployment before promoting. The
+build (`scripts/build-site.sh`, run by CI and by Vercel) regenerates the corpus
+from that lock and fails if the manifest isn't in the finished site. The
 CorpusExplorer on the landing page searches ~22k rule names, slices at any target,
 compiles in-tab, synthesizes the descriptor (structural dtype inference +
 engine-probe fixpoint, `src/lib/corpus.ts`), and runs it.

@@ -4,6 +4,8 @@ node_modules/
 # next.js
 .next/
 out/
+# the site as it goes live (scripts/build-site.sh)
+serve/
 # production-preview mount created by the README preview recipe
 preview/
 next-env.d.ts

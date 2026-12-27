@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "next build && rm -rf serve && mkdir -p serve/local && cp -a out/. serve/local/",
+  "buildCommand": "bash scripts/build-site.sh",
   "outputDirectory": "serve",
   "trailingSlash": true,
   "redirects": [

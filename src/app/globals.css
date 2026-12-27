@@ -1,4 +1,5 @@
-@import "tailwindcss";
+/* Classes come from src/ only, not from the law files that a build puts beside it. */
+@import "tailwindcss" source("..");
 @import "@axiom-foundation/ui/tokens.css";
 
 /* ---------------------------------------------------------------------------

@@ -179,6 +179,25 @@ mkdir -p preview && ln -sfn "$PWD/out" preview/local
 bunx serve preview   # then open /local/ on the printed port
 ```
 
+### Going live
+
+axiom.org/local is the Vercel project `axiom-local`. Nothing goes live by itself:
+
+1. Merge, and wait until CI is green on that commit of `main`.
+2. Check that commit out in a clean clone that is linked to `axiom-local`
+   (`vercel link`), and build it without giving it the live address:
+   `vercel deploy --prod --skip-domain`.
+3. Open the address that Vercel prints, at `/local/`, and run a calculation there.
+4. Put it live with `vercel promote <address>`, then look at
+   [axiom.org/local](https://axiom.org/local) itself.
+
+`vercel rollback` brings the previous deployment back.
+
+Vercel builds with `scripts/build-site.sh`, the script that CI runs on every pull
+request. It generates the corpus from `corpus.lock.json`. The build fails unless the
+page is there, the browser engine starts, and every law module that the manifest
+names is in the finished site (`scripts/check-site.mjs`).
+
 ## Regenerating the wasm engine
 
 Run this only to pick up a newer engine version. It clones the engine
