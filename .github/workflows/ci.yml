@@ -45,8 +45,7 @@ jobs:
       - name: Test (vitest, full suite — skipped tests fail the step)
         run: bun scripts/setup.mjs --verify-only
 
-      - name: Build (static export)
-        run: bun run build
-
-      - name: Confirm the static export emitted
-        run: test -f out/index.html
+      - name: Build the site as it goes live, and check it
+        # The same script that Vercel runs (vercel.json): it fails if the page,
+        # the engine or the corpus isn't in the finished site.
+        run: bash scripts/build-site.sh

@@ -179,6 +179,14 @@ mkdir -p preview && ln -sfn "$PWD/out" preview/local
 bunx serve preview   # then open /local/ on the printed port
 ```
 
+### Going live
+
+axiom.org/local is the Vercel project `axiom-local`. `vercel deploy --prod` puts
+the current checkout live there; `vercel rollback` takes it back. Vercel builds
+with `scripts/build-site.sh`, the script that CI runs on every pull request. It
+generates the corpus from `corpus.lock.json` and stops if the page, the engine or
+the corpus isn't in the finished site.
+
 ## Regenerating the wasm engine
 
 Run this only to pick up a newer engine version. It clones the engine
